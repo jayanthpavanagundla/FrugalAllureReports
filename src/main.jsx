@@ -13,72 +13,72 @@ const REPORTS = [
     company: "AutoChek",
     name: "Loan Flow – All 3 Job Types",
     path: "ConditionalOffersIssue",
+    category: "api",
     description: "Loan flow covering the end-to-end process across all three job types.",
-    color: "#2563eb",
   },
   {
     id: 2,
     company: "AutoChek",
     name: "Autochek – All APIs Automation",
     path: "All-APIs-report",
+    category: "api",
     description: "End-to-end API automation test results covering all Autochek APIs.",
-    color: "#2563eb",
   },
   {
     id: 3,
     company: "Online Sales",
     name: "Ads Campaign Flow – 83 Scen.",
     path: "OnlineSales",
+    category: "web",
     description: "Complete flow covering the Ads Campaign process.",
-    color: "#2563eb",
   },
   {
     id: 4,
     company: "Hafnia",
     name: "Hafnia - All APIs Automation",
     path: "Hafnia",
+    category: "api",
     description: "Complete API automation test results covering all Hafnia APIs.",
-    color: "#2563eb",
   },
   {
     id: 5,
     company: "Sacred Groves",
     name: "SG - Website Automation",
     path: "SacredGroves",
+    category: "web",
     description: "Full Website Test Automation & Functional Validation Results",
-    color: "#2563eb",
   },
   {
     id: 6,
     company: "Blue Elephants",
     name: "Website Auth - 10 Websites",
     path: "BlueElephants",
+    category: "web",
     description: "Authentication testing results covering login and access validation across 10 websites.",
-    color: "#2563eb",
   },
   {
     id: 7,
     company: "FlexiQuote",
     name: "Web E2E Automation",
     path: "FlexiQuote",
+    category: "web",
     description: "End-to-end web automation across CSR, User, and Admin role flows.",
-    color: "#2563eb",
   },
   {
     id: 8,
     company: "Capital Now",
     name: "Mobile Testing Journey",
     path: "Capital Now",
+    category: "mobile",
     description: "End-to-end mobile test results covering all major user journeys.",
-    color: "#2563eb",
   },
   {
     id: 9,
     company: "Titan",
     name: "Mobile Automation Report",
     path: "Titan",
+    category: "mobile",
     description: "Automated end-to-end test results across Titan mobile app user flows.",
-    color: "#2563eb",
   },
   {
     id: 10,
@@ -86,9 +86,9 @@ const REPORTS = [
     company: "IPAC",
     name: "Load Test – Social APIs (15k)",
     path: "IPAC",
+    category: "load",
     description: "JMeter load test across all core APIs - 5.8M samples, 2.73% error rate.",
     date: "2025-04-28",
-    color: "#7c3aed",
   },
   {
     id: 11,
@@ -96,9 +96,9 @@ const REPORTS = [
     company: "JM Financial",
     name: "Load Test – Trading APIs",
     path: "JMFL",
+    category: "load",
     description: "JMeter load test across trading, and market-data APIs - 2.6M samples, 9.23% error rate.",
     date: "2026-02-14",
-    color: "#7c3aed",
   },
   {
     id: 12,
@@ -106,9 +106,9 @@ const REPORTS = [
     company: "STRIVE-Blue Elephants",
     name: "Load Test – Training APIs",
     path: "Blue Elephants LT",
+    category: "load",
     description: "JMeter load test across training, video, and AI question APIs - 85K samples, 1.83% error rate.",
     date: "2026-09-03",
-    color: "#7c3aed",
   },
   {
     id: 13,
@@ -116,23 +116,42 @@ const REPORTS = [
     company: "SIT-eDOC-Blue Elephants",
     name: "Load Test – Training APIs",
     path: "SIT-eDOC - Blue Elephants",
+    category: "load",
     description: "JMeter load test across training, video, and AI question APIs - 85K samples, 1.83% error rate.",
     date: "2026-09-03",
-    color: "#7c3aed",
   },
   {
     id: 14,
     company: "sarvam",
     name: "Sarvam AI – Web Automation",
     path: "Sarvam-AllureReport",
+    category: "web",
     description: "Automated end-to-end testing across Sarvam AI web application user flows.",
-    color: "#2563eb",
   },
 ];
 
 // A report is an Allure report unless it says otherwise. JMeter dashboards expose
 // a `statistics.json` (with a "Total" row) instead of Allure's widgets/summary.json.
 const kindOf = (r) => r.kind ?? "allure";
+
+// Automation categories: one tab + one page section each, in this order.
+// Every report's `category` must be one of these ids. `color` drives that
+// category's cards: hover glow, accent bar, company badge, Open Report button,
+// download menu and the PDF export.
+const CATEGORIES = [
+  { id: "web",    label: "Web Automation",    color: "#0E7C7B", icon: "M3 4h18v12H3zM8 20h8M12 16v4" },
+  { id: "api",    label: "API Automation",    color: "#2E7D32", icon: "M8 6l-6 6 6 6M16 6l6 6-6 6" },
+  { id: "mobile", label: "Mobile Automation", color: "#6A3FA0", icon: "M7 2h10a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V3a1 1 0 0 1 1-1zM11 18h2" },
+  { id: "load",   label: "Load Testing",      color: "#B23A48", icon: "M3 3v18h18M7 15l4-4 3 3 6-7" },
+];
+const sectionId = (catId) => `section-${catId}`;
+
+// Each report takes its colour from its category.
+for (const r of REPORTS) {
+  const cat = CATEGORIES.find(c => c.id === r.category);
+  if (!cat) throw new Error(`Report "${r.name}" has unknown category "${r.category}"`);
+  r.color = cat.color;
+}
 // ─────────────────────────────────────────────────────────────────────────────
 
 // ── Inline SVG logos (replace src attrs with your real image imports if needed)
@@ -336,7 +355,7 @@ function ReportCard({ report, index, visible, stats, reportDate }) {
             letterSpacing: ".1em",
             textTransform: "uppercase",
             color: report.color,
-            background: `${report.color}18`,
+            background: "#fff",
             border: `1px solid ${report.color}33`,
             borderRadius: 99,
             padding: "2px 8px",
@@ -580,6 +599,11 @@ export default function App() {
     return new Date(d.getFullYear(), d.getMonth(), 1);
   });
   const calRef = useRef(null);
+  const [activeCat, setActiveCat]     = useState(CATEGORIES[0].id);
+  // While a tab click is smooth-scrolling, ignore scroll-spy updates so the
+  // sections scrolled past don't steal the highlight from the clicked tab.
+  const scrollLockRef = useRef(false);
+  const lockTimerRef  = useRef(null);
 
   // Entrance animation
   useEffect(() => {
@@ -691,34 +715,101 @@ export default function App() {
     return t(reportData[b.id]?.date) - t(reportData[a.id]?.date);
   });
 
-  // Split the filtered reports into their two sections.
-  const allureReports = displayed.filter(r => kindOf(r) === "allure");
-  const htmlReports   = displayed.filter(r => kindOf(r) === "jmeter");
+  // Split the filtered reports into one group per category.
+  const byCategory = CATEGORIES.map(c => ({ ...c, items: displayed.filter(r => r.category === c.id) }));
+
+  // Which sections are currently rendered (changes with search/date filters).
+  const sectionsKey = byCategory.filter(c => c.items.length).map(c => c.id).join(",");
+
+  // If a filter hides the highlighted category, highlight the first category
+  // that still has reports instead.
+  const shownCat = byCategory.some(c => c.id === activeCat && c.items.length)
+    ? activeCat
+    : (byCategory.find(c => c.items.length)?.id ?? activeCat);
+
+  // Highlight the tab of the section currently in view while the user scrolls.
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (scrollLockRef.current) return;
+        const hit = entries.filter(e => e.isIntersecting)
+          .sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top)[0];
+        if (hit) setActiveCat(hit.target.dataset.cat);
+      },
+      // A section counts as "current" once its top passes just under the sticky tabs.
+      { rootMargin: "-90px 0px -60% 0px" },
+    );
+    CATEGORIES.forEach(c => {
+      const el = document.getElementById(sectionId(c.id));
+      if (el) observer.observe(el);
+    });
+
+    // The last section is often too short to ever scroll up under the tabs, so
+    // once the page is scrolled to the bottom, highlight the last section.
+    const rendered = sectionsKey ? sectionsKey.split(",") : [];
+    const onScroll = () => {
+      if (scrollLockRef.current || !rendered.length) return;
+      const atBottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4;
+      if (atBottom) setActiveCat(rendered[rendered.length - 1]);
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+
+    return () => {
+      observer.disconnect();
+      window.removeEventListener("scroll", onScroll);
+    };
+    // Re-observe only when the set of rendered sections changes (search/date filters).
+  }, [sectionsKey]);
+
+  // Tab click → smooth-scroll to that category's section.
+  const goToCategory = (catId) => {
+    setActiveCat(catId);
+    scrollLockRef.current = true;
+    // Release the lock when scrolling stops (scrollend), with a timeout fallback
+    // for browsers without scrollend or when the page is already in place.
+    // A quick second click cancels the first click's pending release.
+    lockTimerRef.current?.();
+    let timer;
+    const release = () => {
+      clearTimeout(timer);
+      window.removeEventListener("scrollend", release);
+      scrollLockRef.current = false;
+      lockTimerRef.current = null;
+    };
+    const cancel = () => {
+      clearTimeout(timer);
+      window.removeEventListener("scrollend", release);
+    };
+    lockTimerRef.current = cancel;
+    window.addEventListener("scrollend", release);
+    timer = setTimeout(release, 1000);
+    document.getElementById(sectionId(catId))?.scrollIntoView({ behavior: "smooth", block: "start" });
+  };
 
   // ── Shared tokens
   const border = "1px solid rgba(15,23,42,0.09)";
 
-  // One titled section (label + divider + card grid). Plain function, not a
-  // component, so ReportCard identity is stable across renders. `indexOffset`
-  // keeps the entrance animation cascading across both sections.
-  const renderSection = (title, items, indexOffset) =>
+  // One titled category section (label + count + card grid), the target of its
+  // tab. Plain function, not a component, so ReportCard identity is stable
+  // across renders. `indexOffset` keeps the entrance animation cascading
+  // across all sections.
+  const renderSection = (catId, title, items, indexOffset) =>
     items.length === 0 ? null : (
-      <div key={title} style={{ marginBottom: 36 }}>
+      <section key={catId} id={sectionId(catId)} data-cat={catId} style={{ marginBottom: 36, scrollMarginTop: 80 }}>
         <div style={{
           display: "flex",
           alignItems: "center",
           gap: 12,
-          fontSize: ".65rem",
-          fontWeight: 600,
-          letterSpacing: ".14em",
+          fontSize: ".78rem",
+          fontWeight: 800,
+          letterSpacing: ".12em",
           textTransform: "uppercase",
-          color: "#64748b",
+          color: "#0f172a",
           marginBottom: 20,
           animation: "fadeDown .5s .12s ease both",
         }}>
           <span>{title}</span>
-          <span style={{ color: "#94a3b8", letterSpacing: "0" }}>{items.length}</span>
-          <span style={{ flex: 1, height: 1, background: "rgba(15,23,42,0.09)" }} />
+          <span style={{ color: "#334155", letterSpacing: "0" }}>{items.length}</span>
         </div>
         <div style={{
           display: "grid",
@@ -736,7 +827,7 @@ export default function App() {
             />
           ))}
         </div>
-      </div>
+      </section>
     );
 
   return (
@@ -777,13 +868,49 @@ export default function App() {
         @keyframes pulse {
           0%, 100% { opacity: 1; } 50% { opacity: .4; }
         }
+        /* Category tab hover: Frugal Testing logo yellow with black text */
+        .cat-tab:not(:disabled):not([aria-current]):hover {
+          background: #FFC72C !important;
+          border-color: #FFC72C !important;
+          color: #000000 !important;
+        }
+        .cat-tab:not(:disabled):not([aria-current]):hover span {
+          background: rgba(0,0,0,0.10) !important;
+          color: #000000 !important;
+        }
+        /* Footer */
+        .footer-heading {
+          font-size: .7rem; font-weight: 800; letter-spacing: .12em;
+          text-transform: uppercase; color: #0f172a; margin-bottom: 14px;
+        }
+        .footer-list { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+        .footer-link {
+          display: inline-flex; align-items: center; gap: 8px;
+          background: none; border: none; padding: 0;
+          font-family: 'Inter', sans-serif; font-size: .8rem; font-weight: 500;
+          color: #334155; text-decoration: none; cursor: pointer;
+          transition: color .15s;
+        }
+        .footer-link:hover:not(:disabled) { color: #1D6FB8; }
+        .footer-link:disabled { opacity: .45; cursor: not-allowed; }
+        .footer-link:focus-visible { outline: 2px solid #FFC72C; outline-offset: 2px; border-radius: 4px; }
+        @media (max-width: 480px) { .footer-brand { grid-column: auto !important; } }
+
+        .search-clear:hover { background: #f1f5f9 !important; color: #0f172a !important; }
+        .search-clear:focus-visible { outline: 2px solid #FFC72C; outline-offset: 1px; }
+
+        /* Keyboard users get the same yellow cue as the hover */
+        .cat-tab:focus-visible {
+          outline: 2px solid #FFC72C;
+          outline-offset: 2px;
+        }
         .search-input:focus {
           border-color: rgba(19,165,56,0.4) !important;
           box-shadow: 0 0 0 3px rgba(19,165,56,0.10) !important;
         }
       `}</style>
 
-      <div style={{ position: "relative", zIndex: 1, maxWidth: 980, margin: "0 auto", padding: "20px 24px 96px" }}>
+      <div style={{ position: "relative", zIndex: 1, maxWidth: 980, margin: "0 auto", padding: "20px 24px 48px" }}>
 
         {/* ── HEADER */}
         <header style={{
@@ -798,6 +925,16 @@ export default function App() {
           <div style={{ display: "flex", alignItems: "center", gap: 20 }}>
             <PCLogoSVG />
           </div>
+          <h1 style={{
+            flex: "1 1 260px",
+            textAlign: "center",
+            fontFamily: "'Inter', sans-serif",
+            fontSize: "clamp(1.1rem, 2.4vw, 1.6rem)",
+            fontWeight: 800,
+            letterSpacing: "-.02em",
+            color: "#0f172a",
+            lineHeight: 1.2,
+          }}>Automation Test Reports Dashboard</h1>
           <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
             <AllureLogoSVG />
             <span style={{
@@ -858,12 +995,13 @@ export default function App() {
               placeholder="Search reports by name or company…"
               value={search}
               onChange={e => setSearch(e.target.value)}
+              onKeyDown={e => { if (e.key === "Escape") setSearch(""); }}
               style={{
                 width: "100%",
                 background: "#fff",
                 border,
                 borderRadius: 12,
-                padding: "13px 16px 13px 44px",
+                padding: "13px 44px 13px 44px",
                 fontSize: ".88rem",
                 color: "#0f172a",
                 fontFamily: "'Inter', sans-serif",
@@ -871,6 +1009,33 @@ export default function App() {
                 transition: "border-color .2s, box-shadow .2s",
               }}
             />
+            {/* Clear (×): only while there is text; refocuses the box so typing can continue */}
+            {search && (
+              <button
+                className="search-clear"
+                type="button"
+                aria-label="Clear search"
+                title="Clear search"
+                onClick={e => { setSearch(""); e.currentTarget.parentElement.querySelector("input")?.focus(); }}
+                style={{
+                  position: "absolute", right: 10, top: "50%",
+                  transform: "translateY(-50%)",
+                  width: 28, height: 28,
+                  display: "flex", alignItems: "center", justifyContent: "center",
+                  background: "transparent",
+                  border: "none",
+                  borderRadius: "50%",
+                  color: "#64748b",
+                  cursor: "pointer",
+                  transition: "background .15s, color .15s",
+                }}
+              >
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+                  <line x1="18" y1="6" x2="6" y2="18" />
+                  <line x1="6" y1="6" x2="18" y2="18" />
+                </svg>
+              </button>
+            )}
           </div>
 
           {/* Calendar trigger */}
@@ -987,33 +1152,167 @@ export default function App() {
           </div>
         </div>
 
-        {/* ── REPORT SECTIONS */}
-        {allureReports.length === 0 && htmlReports.length === 0 ? (
+        {/* ── CATEGORY TABS (sticky; click scrolls to that section) */}
+        <nav className="cat-tabs" aria-label="Report categories" style={{
+          position: "sticky",
+          top: 0,
+          zIndex: 8,
+          display: "flex",
+          gap: 8,
+          margin: "0 -24px 28px",
+          padding: "12px 24px",
+          background: "rgba(255,255,255,0.92)",
+          backdropFilter: "blur(8px)",
+          overflowX: "auto",
+          animation: "fadeDown .5s .1s ease both",
+        }}>
+          {byCategory.map(c => {
+            const active = shownCat === c.id;
+            const empty = c.items.length === 0;
+            return (
+              <button
+                key={c.id}
+                className="cat-tab"
+                onClick={() => goToCategory(c.id)}
+                disabled={empty}
+                aria-current={active ? "true" : undefined}
+                style={{
+                  display: "flex",
+                  alignItems: "center",
+                  gap: 8,
+                  flexShrink: 0,
+                  padding: "9px 16px",
+                  borderRadius: 99,
+                  border: active ? "1px solid #1D6FB8" : border,
+                  background: active ? "#1D6FB8" : "#fff",
+                  color: active ? "#fff" : "#334155",
+                  fontFamily: "'Inter', sans-serif",
+                  fontSize: ".8rem",
+                  fontWeight: 600,
+                  whiteSpace: "nowrap",
+                  cursor: empty ? "not-allowed" : "pointer",
+                  opacity: empty ? 0.45 : 1,
+                  transition: "background .2s, color .2s, border-color .2s",
+                }}
+              >
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                  <path d={c.icon} />
+                </svg>
+                {c.label}
+                <span style={{
+                  minWidth: 20,
+                  padding: "1px 6px",
+                  borderRadius: 99,
+                  fontSize: ".66rem",
+                  fontWeight: 700,
+                  textAlign: "center",
+                  background: active ? "rgba(255,255,255,0.25)" : "rgba(15,23,42,0.06)",
+                  color: active ? "#fff" : "#64748b",
+                }}>{c.items.length}</span>
+              </button>
+            );
+          })}
+        </nav>
+
+        {/* ── REPORT SECTIONS (one per category) */}
+        {displayed.length === 0 ? (
           <div style={{ textAlign:"center", padding:"60px 20px", color:"#64748b", fontSize:".9rem" }}>
             No reports match the current filters.
           </div>
         ) : (
-          <>
-            {renderSection("Automation Test Reports", allureReports, 0)}
-            {renderSection("Load Test Reports", htmlReports, allureReports.length)}
-          </>
+          (() => {
+            let offset = 0;
+            return byCategory.map(c => {
+              const el = renderSection(c.id, c.label, c.items, offset);
+              offset += c.items.length;
+              return el;
+            });
+          })()
         )}
 
-        {/* ── FOOTER */}
-        <footer style={{
-          marginTop: 72,
-          textAlign: "center",
-          fontSize: ".63rem",
-          color: "#64748b",
-          opacity: .6,
-        }}>
-          Frugal Testing Allure Reports · Static Hosting · {new Date().getFullYear()}
-          {" · "}
-          <a href="/api/auth/logout" style={{ color: "inherit", textDecoration: "underline" }}>
-            Sign out
-          </a>
-        </footer>
       </div>
+
+      {/* ── FOOTER (full width, outside the centred content column) */}
+      <footer style={{ position: "relative", zIndex: 1, marginTop: 24, background: "#f8fafc", borderTop: border }}>
+        {/* Brand stripe: logo blue → logo yellow */}
+        <div style={{ height: 3, background: "linear-gradient(90deg, #1D6FB8, #FFC72C)" }} />
+
+        <div style={{
+          maxWidth: 980,
+          margin: "0 auto",
+          padding: "40px 24px 28px",
+          display: "grid",
+          gridTemplateColumns: "repeat(auto-fit, minmax(200px, 1fr))",
+          gap: 32,
+        }}>
+          {/* Brand */}
+          <div style={{ gridColumn: "span 2", minWidth: 0, display: "flex", flexDirection: "column", alignItems: "center", textAlign: "center" }} className="footer-brand">
+            <PCLogoSVG />
+            <p style={{ marginTop: 12, maxWidth: 360, fontSize: ".8rem", lineHeight: 1.6, color: "#475569", textAlign: "center" }}>
+              One place for Frugal Testing's web, API and mobile automation results and
+              JMeter load test reports across all client projects.
+            </p>
+          </div>
+
+          {/* Category quick links: same scroll behaviour as the tabs */}
+          <div>
+            <h2 className="footer-heading">Report Categories</h2>
+            <ul className="footer-list">
+              {byCategory.map(c => (
+                <li key={c.id}>
+                  <button
+                    className="footer-link"
+                    disabled={!c.items.length}
+                    onClick={() => { goToCategory(c.id); }}
+                  >
+                    <span style={{ width: 8, height: 8, borderRadius: "50%", background: c.color, flexShrink: 0 }} />
+                    {c.label}
+                    <span style={{ color: "#94a3b8", fontWeight: 500 }}>({c.items.length})</span>
+                  </button>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          {/* Links */}
+          <div>
+            <h2 className="footer-heading">Frugal Testing</h2>
+            <ul className="footer-list">
+              <li>
+                <a className="footer-link" href="https://www.frugaltesting.com" target="_blank" rel="noopener noreferrer">
+                  Visit our website ↗
+                </a>
+              </li>
+              <li>
+                <button className="footer-link" onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}>
+                  Back to top ↑
+                </button>
+              </li>
+              <li>
+                <a className="footer-link" href="/api/auth/logout">Sign out</a>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        {/* Bottom bar */}
+        <div style={{ borderTop: border }}>
+          <div style={{
+            maxWidth: 980,
+            margin: "0 auto",
+            padding: "16px 24px",
+            display: "flex",
+            justifyContent: "space-between",
+            flexWrap: "wrap",
+            gap: 8,
+            fontSize: ".72rem",
+            color: "#64748b",
+          }}>
+            <span>© {new Date().getFullYear()} Frugal Testing. All rights reserved.</span>
+            <span>{REPORTS.length} reports · Internal use only</span>
+          </div>
+        </div>
+      </footer>
     </>
   );
 }
