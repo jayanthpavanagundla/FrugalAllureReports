@@ -1,0 +1,76 @@
+Address: 123 George Street, 
+SYDNEY NSW 2000 
+Phone No: +61 491 570 159 
+Email: partscheck@aus.edu 
+ABN: 899 8323 3838
+PartsCheck
+HoursHourly Rate         
+R&R@ 87.50 /Hr
+001Supp 1FRT BUMP BAR0.2787.5023.63
+0.27$23.63
+HoursHourly Rate         
+Repair@ 87.50 /Hr
+001Supp 1FRT BUMP BAR1.0087.5087.50
+1.00$87.50
+HoursHourly Rate         
+Paint M1@ 87.50 /Hr
+001Supp 1FRT BUMP BAR1.2487.50108.50
+1.24$108.50
+TOTAL LABOUR =$219.63
+Owner :David Alaba
+Address :
+ 
+Atten :Kuldeep Yadav
+Insurer :Insurance Australia Limited
+Address :
+ 
+ABN :11000016722
+        Quoted By : Uma
+        Date In : 23/12/2026
+        Date to Complete : 31/12/2026
+        Policy : 
+        Claim No :CL14XZ0AMA
+Email :                                                  Insurer Email : swann.motor.claims@swanninsurance.com.au
+Home :                   Mobile : 49495844                  Fax :                    Insurer Phone :  
+Make : FORD
+Model : Capri
+Cylinders : 
+Year : 1 / 2010
+V.I.N. : 
+Schedule No. : 
+Colour : Cream
+Paint Group: M1   P Code:
+        Registration : RFXJ58WQX
+        Body : 2 DOORS
+        Transmission : Automatic
+        Km :  3,456        
+Parts TypePart No.Qty      Price   Markup
+498L/H FRT BUMPER BARNewNot Available1111.0016.93$127.93
+499FRT BUMPER BAR ASSYNewNot Available1122.0018.61$140.61
+501L/H FRT BUMPER BAR 
+END
+NewNot Available1233.0035.53$268.53
+$466.00$71.07
+TOTAL PARTS =$537.07
+Misc                           
+9992Supp 1Paint Consumables. Per Paint hour10.7910.79
+9995Supp 1PAINT MATERIALS M142.0442.04
+9998Supp 1SETUP / COLOUR MATCH 1 COLOUR28.8828.88
+9991Supp 1Panel Consumables. Per Repair hour4.904.90
+ESTIMATE NO. 42131
+ESTIMATE
+DATE  : 02/12/2026
+Copyright © 2024 PartsCheck. All rights reserved.
+PAGE 1
+
+ESTIMATE NO. 42131
+DATE  : 02/12/2026
+   TOTAL OTHERS =$86.61
+                             SUB-TOTAL   $843.31
+     GST   $84.33
+        Signed : ---------------------------------------------                  GRAND TOTAL  $927.64
+Quote Footer: We thank you for this opportunity to submit an estimate and all work is fully guaranteed.Unfortunately parts 
+prices are beyond our control & subject to supplier invoice. Estimate is based on external inspection. Further internal 
+damage could result in additional costs.
+Copyright © 2024 PartsCheck. All rights reserved.
+PAGE 2

@@ -5,6 +5,9 @@ import { createRoot } from "react-dom/client";
 // Each entry maps to a folder on your server.
 // `path` must match the folder name where the Allure report is served.
 // The app will fetch `/<path>/widgets/summary.json` for live stats.
+// `dataPath` (optional) is where the Allure 2 JSON for stats/PDF lives when it
+// isn't `path` — Allure 3 reports keep it in `<path>/allure2-data`
+// (see scripts/migrate-to-allure3.mjs).
 // `color` drives the accent bar and button for that card.
 // ─────────────────────────────────────────────────────────────────────────────
 const REPORTS = [
@@ -21,6 +24,7 @@ const REPORTS = [
     company: "AutoChek",
     name: "Autochek – All APIs Automation",
     path: "All-APIs-report",
+    dataPath: "All-APIs-report/allure2-data",
     category: "api",
     description: "End-to-end API automation test results covering all Autochek APIs.",
   },
@@ -37,6 +41,7 @@ const REPORTS = [
     company: "Hafnia",
     name: "Hafnia - All APIs Automation",
     path: "Hafnia",
+    dataPath: "Hafnia/allure2-data",
     category: "api",
     description: "Complete API automation test results covering all Hafnia APIs.",
   },
@@ -647,7 +652,7 @@ export default function App() {
         return;
       }
 
-      fetch(`/${report.path}/widgets/summary.json`)
+      fetch(`/${report.dataPath ?? report.path}/widgets/summary.json`)
         .then(r => r.json())
         .then(data => set(data.statistic, data.time?.stop ?? report.date ?? null))
         .catch(() => set(null, report.date ?? null));

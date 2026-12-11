@@ -1,0 +1,1 @@
+{"id":"d4fb8680b5c8bb6f867c98286615ddfa.a4af21c4cfbff73a0e5005e0f567063b","fullName":"PostLogoutAllAdminNegative - Send XSS payload as token","name":"PostLogoutAllAdminNegative - Send XSS payload as token","status":"skipped","testResultsByEnv":{"default":"4b72618dffeec5af617578854a277ef4"}}

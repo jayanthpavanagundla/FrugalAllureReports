@@ -1,0 +1,1 @@
+{"id":"e94906cb7638148348aa31b55b2dce3c.329a0d4d61d7c89baf88d28338eb8ed1","fullName":"GetLoanDocumentsByOfferIdNegative - Send offer_id as empty string","name":"GetLoanDocumentsByOfferIdNegative - Send offer_id as empty string","status":"passed","testResultsByEnv":{"default":"245ba941161e81928805c96801283c45"}}

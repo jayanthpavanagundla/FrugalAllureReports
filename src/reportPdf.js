@@ -656,7 +656,7 @@ const tableStyles = (accent) => ({
 // ── Allure ───────────────────────────────────────────────────────────────────
 
 async function buildAllure(doc, report) {
-  const root = `/${report.path}`;
+  const root = `/${report.dataPath ?? report.path}`;
   // The overview widgets are optional — older or trimmed reports may not have them.
   const optional = (file) => fetchJson(`${root}/${file}`).catch(() => null);
   const [summary, suites, suitesWidget, history, categories, executors, environment, severity] = await Promise.all([

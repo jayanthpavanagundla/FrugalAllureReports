@@ -1,0 +1,1 @@
+{"id":"13d88e1d434234e1cc85b20f563321e7.f80ba61a535a121edc0d50118b2f98ca","fullName":"GetLogbookCarDetailsByLoanIdNegative - Send loan_id as random alphanumeric invalid format","name":"GetLogbookCarDetailsByLoanIdNegative - Send loan_id as random alphanumeric invalid format","status":"passed","testResultsByEnv":{"default":"a74fa959be776087736230a36662ed15"}}

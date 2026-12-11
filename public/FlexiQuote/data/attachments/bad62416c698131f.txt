@@ -1,0 +1,52 @@
+Address: 123 George Street, 
+SYDNEY NSW 2000 
+Phone No: +61 491 570 159 
+Email: partscheck@aus.edu 
+ABN: 899 8323 3838
+PartsCheck
+TOTAL LABOUR =$0.00
+Owner :David Alaba
+Address :
+ 
+Atten :Kuldeep Yadav
+Insurer :Insurance Australia Limited
+Address :
+ 
+ABN :11000016722
+        Quoted By : John Doe
+        Date In : 11/12/2026
+        Date to Complete : 13/12/2026
+        Policy : 
+        Claim No :CLM6PI42OS
+Email : test123@gmail.com                                                 Insurer Email : swann.motor.claims@swanninsurance.com.au
+Home :                   Mobile : 49495844                  Fax :                    Insurer Phone :  
+Make : FORD
+Model : Capri
+Cylinders : 
+Year : 1 / 2010
+V.I.N. : 
+Schedule No. : 
+Colour : RED
+Paint Group: M1   P Code:
+        Registration : RKHBUM9VO
+        Body : 2 DOORS
+        Transmission : Manual
+        Km :  693,088        
+Parts TypePart No.Qty      Price   Markup
+770R/H REAR CARPETNewNot Available138.185.82$44.00
+NOC
+ODE
+Extra PartNewNot Available154.928.37$63.29
+$93.10$14.19
+TOTAL PARTS =$107.29
+                             SUB-TOTAL   $107.29
+     GST   $10.73
+        Signed : ---------------------------------------------                  GRAND TOTAL  $118.02
+Quote Footer: We thank you for this opportunity to submit an estimate and all work is fully guaranteed.Unfortunately parts 
+prices are beyond our control & subject to supplier invoice. Estimate is based on external inspection. Further internal 
+damage could result in additional costs.
+ESTIMATE NO. 42222
+ESTIMATE
+DATE  : 10/12/2026
+Copyright © 2024 PartsCheck. All rights reserved.
+PAGE 1

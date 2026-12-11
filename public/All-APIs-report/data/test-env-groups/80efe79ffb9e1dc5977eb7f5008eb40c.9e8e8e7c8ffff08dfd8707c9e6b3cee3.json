@@ -1,0 +1,1 @@
+{"id":"80efe79ffb9e1dc5977eb7f5008eb40c.9e8e8e7c8ffff08dfd8707c9e6b3cee3","fullName":"GetCarList - Validate deep nested fields id,model(make(id,name)) are returned","name":"GetCarList - Validate deep nested fields id,model(make(id,name)) are returned","status":"broken","testResultsByEnv":{"default":"5d9c9fbc484dab68c517152ad69784a7"}}

@@ -1,0 +1,1 @@
+{"id":"bc47727274e0d1717655d46e84a305b7.a2abb0443c57a9e62d2cba55fa468c3b","fullName":"PostLogoutV2Negative - Send XSS payload in refreshToken cookie","name":"PostLogoutV2Negative - Send XSS payload in refreshToken cookie","status":"skipped","testResultsByEnv":{"default":"cd321f78a7996176fcb9f05fee6f8f2e"}}

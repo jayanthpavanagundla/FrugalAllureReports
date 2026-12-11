@@ -1,0 +1,1 @@
+{"id":"42b8add8387cc0d7ca62e31a4ce25e0e.44538addee84f4be3ec19279fb1b1d01","fullName":"CreateEmailTemplate - account_id contains SQL injection payload","name":"CreateEmailTemplate - account_id contains SQL injection payload","status":"skipped","testResultsByEnv":{"default":"95611d8467dffb90b56a117df3fc0756"}}

@@ -1,0 +1,1 @@
+{"id":"72f3fc814cd6708260a327c089e8f0b0.149b433c67f2a3e0e686b7d97a0f8f58","fullName":"PatchUpdatePasswordV2Negative - Send XSS payload as token","name":"PatchUpdatePasswordV2Negative - Send XSS payload as token","status":"skipped","testResultsByEnv":{"default":"9e44b4b411a0605f362e363baae5439f"}}

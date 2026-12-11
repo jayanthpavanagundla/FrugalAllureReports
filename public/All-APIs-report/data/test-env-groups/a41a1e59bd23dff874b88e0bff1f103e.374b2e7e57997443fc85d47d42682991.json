@@ -1,0 +1,1 @@
+{"id":"a41a1e59bd23dff874b88e0bff1f103e.374b2e7e57997443fc85d47d42682991","fullName":"GetOffersByIdNegative - offer_id with very long string (300 chars)","name":"GetOffersByIdNegative - offer_id with very long string (300 chars)","status":"passed","testResultsByEnv":{"default":"efe41a81d1a654b3b649a813ae8c6ecc"}}

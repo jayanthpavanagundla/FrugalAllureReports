@@ -1,0 +1,1 @@
+{"id":"b7828f710109d0372bba7f58f573c49d.6c4c57a2d03c44b893913593b8e59302","fullName":"GetCarList - Validate response contains only top-level fields (id,year) without relations","name":"GetCarList - Validate response contains only top-level fields (id,year) without relations","status":"broken","testResultsByEnv":{"default":"8efb4b52cfd3e4d7ed36e64c7b506c0e"}}

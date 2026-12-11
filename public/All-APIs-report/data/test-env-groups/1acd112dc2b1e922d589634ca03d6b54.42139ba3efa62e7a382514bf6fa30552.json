@@ -1,0 +1,1 @@
+{"id":"1acd112dc2b1e922d589634ca03d6b54.42139ba3efa62e7a382514bf6fa30552","fullName":"PostLogoutV2Negative - Send refresh token containing SQL injection string in cookie","name":"PostLogoutV2Negative - Send refresh token containing SQL injection string in cookie","status":"skipped","testResultsByEnv":{"default":"cf91d943cda9003494484f739eab8e96"}}

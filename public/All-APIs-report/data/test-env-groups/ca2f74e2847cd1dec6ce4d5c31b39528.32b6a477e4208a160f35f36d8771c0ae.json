@@ -1,0 +1,1 @@
+{"id":"ca2f74e2847cd1dec6ce4d5c31b39528.32b6a477e4208a160f35f36d8771c0ae","fullName":"GetOffersByLoanIdNegative - Send loan_id as random alphanumeric invalid format","name":"GetOffersByLoanIdNegative - Send loan_id as random alphanumeric invalid format","status":"passed","testResultsByEnv":{"default":"7cf3d883956e25645abc974625f5df4e"}}

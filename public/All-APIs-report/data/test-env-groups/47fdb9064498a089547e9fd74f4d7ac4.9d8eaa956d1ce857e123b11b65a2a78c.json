@@ -1,0 +1,1 @@
+{"id":"47fdb9064498a089547e9fd74f4d7ac4.9d8eaa956d1ce857e123b11b65a2a78c","fullName":"GetOffersByIdNegative - Send offer_id as random alphanumeric invalid format","name":"GetOffersByIdNegative - Send offer_id as random alphanumeric invalid format","status":"passed","testResultsByEnv":{"default":"bf8663cfc458c4cb788a4d91340cbf61"}}
